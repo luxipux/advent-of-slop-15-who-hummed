@@ -81,7 +81,7 @@ const showHome = (): void => {
 const showCase = async (story: Story<Basics, unknown>): Promise<void> => {
   const mine = ++visit;
   const { tabs: names, chapters, cover } = story;
-  const title = `${story.name} Public Detective, case ${STORIES.indexOf(story) + 1}`;
+  const title = `${story.name.replace(/\w$/, '$&.')} Public Detective, case ${STORIES.indexOf(story) + 1}`;
   let file: Basics | undefined;
 
   const timer = h('span', { class: 'timer', role: 'timer', 'aria-label': 'Time on the case' });
