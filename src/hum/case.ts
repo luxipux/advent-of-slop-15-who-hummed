@@ -1,4 +1,5 @@
 // What the reader has found out so far, and what every chapter gets to work with.
+import type { Chapter as AnyChapter } from '../story';
 import type { Evidence } from './data';
 import type { LatLon } from './geo';
 import type { Findings } from './score';
@@ -11,8 +12,7 @@ export type Case = {
   opened: number;
 };
 
-/** A chapter fills its sheet, calls `next` when its task is done, and returns what to do on leaving it. */
-export type Chapter = (sheet: HTMLElement, file: Case, next: () => void) => () => void;
+export type Chapter = AnyChapter<Case>;
 
 export const newCase = (evidence: Evidence): Case => ({
   evidence,

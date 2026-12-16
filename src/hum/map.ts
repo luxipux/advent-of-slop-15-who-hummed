@@ -1,6 +1,6 @@
 // The paper map: land, stations and travel-time circles.
 import { destination, type LatLon, project, radiusKm, type Station } from './geo';
-import { s } from './ui';
+import { s } from '../ui';
 
 export const MAP_BOX = { x: -300, y: -250, w: 560, h: 500 };
 

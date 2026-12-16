@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { FJORD, type Station, destination, distanceKm, missKm, project, unproject } from '../src/geo.ts';
-import { type Findings, TRUTH, score } from '../src/score.ts';
+import { FJORD, type Station, destination, distanceKm, missKm, project, unproject } from '../src/hum/geo.ts';
+import { type Findings, TRUTH, score } from '../src/hum/score.ts';
 
 const data = (name: string): Buffer => readFileSync(new URL(`../public/data/${name}`, import.meta.url));
 const seismic = JSON.parse(data('seismic.json').toString()) as { stations: Station[] };

@@ -1,7 +1,7 @@
 // Pieces shared by the chapters.
 import { rustle, thud } from './audio';
-import type { Case } from './case';
 import type { Verdict } from './score';
+import type { Basics } from './story';
 import { h } from './ui';
 
 export const heading = (title: string, ...task: (Node | string)[]): DocumentFragment => {
@@ -11,7 +11,7 @@ export const heading = (title: string, ...task: (Node | string)[]): DocumentFrag
 };
 
 /** "Give me a hint": the first look costs a small bonus and nothing else. */
-export const hint = (file: Case, text: string): HTMLElement => {
+export const hint = (file: Basics, text: string): HTMLElement => {
   const note = h('p', { class: 'hint', hidden: true }, text);
   const button = h(
     'button',
@@ -60,3 +60,15 @@ export const stamp = (verdict: Verdict, sound = true): HTMLElement => {
   if (sound) thud();
   return h('span', { class: `stamp ${verdict}` }, `Alibi ${verdict}`);
 };
+
+export const quote = (text: string, source: HTMLElement): HTMLElement =>
+  h('blockquote', {}, h('p', {}, text), h('footer', {}, source));
+
+/** A table in typewriter letters. The first row is the header. */
+export const table = (caption: string, ...rows: (Node | string)[][]): HTMLElement =>
+  h(
+    'table',
+    { class: 'records' },
+    caption ? h('caption', {}, caption) : null,
+    ...rows.map((row, i) => h('tr', {}, ...row.map((cell) => h(i ? 'td' : 'th', {}, cell)))),
+  );

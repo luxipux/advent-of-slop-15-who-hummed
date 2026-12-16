@@ -1,10 +1,10 @@
 // Chapter 1: hear the planet, then mark where the hum begins.
-import { playHum, stopHum } from './audio';
+import { playHum, stopHum } from './recording';
 import type { Chapter } from './case';
 import { spectrumPicture } from './charts';
 import { DAYS, FIRST_DAY, SECONDS_PER_DAY, START_OF_HUM } from './data';
-import { continueButton, finding, heading, hint } from './parts';
-import { h, sharpCanvas } from './ui';
+import { continueButton, finding, heading, hint } from '../parts';
+import { h, sharpCanvas } from '../ui';
 
 const LAST_DAY = FIRST_DAY + DAYS;
 const NOTE_MHZ = 10.87;

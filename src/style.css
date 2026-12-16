@@ -467,7 +467,7 @@ input[type='range'] {
 /* Suspects */
 .line-up {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
   gap: 10px;
 }
 .mug-tab {
@@ -727,7 +727,7 @@ blockquote footer {
 /* Accusation */
 .accuse {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
   gap: 10px;
   border: 0;
 }
@@ -886,6 +886,413 @@ blockquote footer {
   overflow-wrap: anywhere;
 }
 
+/* The desk with the case files */
+.home {
+  display: grid;
+  gap: 22px;
+  color: var(--paper);
+}
+.at-home .desk {
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+.home h1 {
+  font-size: clamp(2.8rem, 1.6rem + 6vw, 5.2rem);
+  letter-spacing: -0.02em;
+  outline: none;
+}
+.home .lead {
+  font-size: 1.3125rem;
+}
+.case-files {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 14px;
+}
+.case-folder {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.18s ease-out;
+}
+.case-folder:nth-child(1) {
+  transform: rotate(-1deg);
+}
+.case-folder:nth-child(3) {
+  transform: rotate(1deg);
+}
+.case-folder:hover,
+.case-folder:focus-visible {
+  transform: translateY(-5px);
+}
+.case-tab {
+  justify-self: start;
+  margin-left: 12px;
+  padding: 5px 18px 4px;
+  border-radius: 7px 7px 0 0;
+  background: var(--folder);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.case-body {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-radius: 6px;
+  background: var(--folder);
+  box-shadow: 0 14px 30px #07151880;
+}
+.case-photo {
+  position: relative;
+  display: block;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 3px 9px #1b242650;
+}
+.case-photo .stamp {
+  position: absolute;
+  inset: auto 0 -8px auto;
+  background: #ffffffe8;
+  animation: none;
+}
+.emblem,
+.clock-face.emblem {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 248 / 120;
+  background: var(--paper-2);
+}
+.emblem .rule {
+  fill: none;
+  stroke: #1b24261f;
+}
+.emblem .ink {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.5;
+}
+.case-name {
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.case-pitch {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.case-foot {
+  padding-top: 8px;
+  border-top: 1.5px solid #1b242645;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.rank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 18px 22px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.rank button {
+  margin-left: auto;
+}
+.rank-note {
+  margin-top: 8px;
+}
+.missing {
+  color: var(--red);
+  font-weight: 600;
+}
+.part {
+  border-top: 1px solid var(--line);
+}
+.part summary {
+  padding: 12px 0;
+  font-weight: 700;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+.part .entry {
+  margin-bottom: 16px;
+}
+
+/* A question with a few answers */
+.question {
+  display: grid;
+  gap: 12px;
+}
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.answers button {
+  background: #fff;
+  text-align: left;
+}
+.answers button.no {
+  border-color: var(--red);
+  color: var(--red);
+  text-decoration: line-through;
+}
+.answers button.yes {
+  border: 2px solid var(--teal);
+  background: #dfeae4;
+  opacity: 1;
+}
+
+/* Case 2 */
+.clock-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.clock-card {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  border-color: #1b242640;
+  background: #fff;
+  text-align: left;
+}
+.clock-card:disabled {
+  opacity: 1;
+}
+.clock-card small {
+  color: var(--ink-2);
+  font-weight: 400;
+  font-size: 1rem;
+}
+.clock-card[aria-pressed='true'] {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+.clock-card i {
+  position: absolute;
+  top: 14px;
+  right: -2px;
+  padding: 1px 10px;
+  border: 2px solid;
+  background: #ffffffec;
+  font: 700 1rem/1.4 'Zilla Slab', Georgia, serif;
+  transform: rotate(-5deg);
+}
+.clock-card.late i {
+  color: var(--red);
+}
+.clock-card.fine i {
+  color: var(--teal);
+}
+.clock-face {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  background: var(--paper-2);
+}
+.clock-face .case {
+  fill: #3e4b4e;
+}
+.clock-face.radio .case {
+  fill: #7b5a3c;
+}
+.clock-face.phone .case {
+  fill: #1b2426;
+}
+.clock-face.wall .case {
+  fill: var(--red);
+}
+.clock-face.timer .case {
+  fill: #c9cdc3;
+}
+.clock-face.watch .case {
+  fill: #b98f41;
+}
+.clock-face .part {
+  fill: #8f9a96;
+}
+.clock-face.watch .part {
+  fill: #4a3524;
+}
+.clock-face .screen {
+  fill: #0d1718;
+}
+.clock-face .segments {
+  fill: none;
+  stroke: #5ff0c0;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.clock-face.radio .segments {
+  stroke: #ff6a4d;
+}
+.clock-face.phone .segments {
+  stroke: #f3f4ee;
+}
+.clock-face .dial {
+  fill: #fbfbf7;
+}
+.clock-face .ticks {
+  fill: none;
+  stroke: var(--ink);
+}
+.clock-face .hour,
+.clock-face .minute {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.clock-face .minute {
+  stroke-width: 3;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 620px;
+}
+.delay {
+  height: clamp(190px, 30vw, 270px);
+}
+.map-box.flat {
+  position: static;
+}
+.map .borders {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.7;
+}
+.map.europe .land {
+  stroke: none;
+  transition: fill 0.6s;
+}
+.map.europe.grids .continental {
+  fill: #dfa39a;
+}
+.map.europe.grids .nordic {
+  fill: #a9bfe0;
+}
+.map.europe.grids .britain {
+  fill: #c9b8dc;
+}
+.map.europe.grids .ireland {
+  fill: #a8cfb8;
+}
+.map.europe.grids .baltic {
+  fill: #e3cf94;
+}
+.city {
+  outline-offset: 2px;
+  cursor: pointer;
+}
+.city .grab {
+  fill: transparent;
+}
+.city circle:not(.grab) {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.map .city text {
+  font-size: 11px;
+  text-anchor: start;
+  paint-order: stroke;
+  stroke: #f3f4eed0;
+  stroke-width: 3px;
+}
+.map .city.left text {
+  text-anchor: end;
+}
+.city.late circle:not(.grab) {
+  fill: var(--red);
+  stroke: #fff;
+}
+.city.fine circle:not(.grab) {
+  fill: var(--teal);
+  stroke: #fff;
+}
+.city.late .answer {
+  fill: var(--red);
+}
+.city.fine .answer {
+  fill: var(--teal);
+}
+.plot,
+.meter {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
+.plot text,
+.meter text {
+  fill: var(--ink-2);
+  font: 600 12.5px 'Zilla Slab', Georgia, serif;
+}
+.plot path {
+  fill: none;
+  stroke-width: 3;
+}
+.plot .axis {
+  stroke: #1b242640;
+  stroke-width: 1;
+}
+.plot path.wrong {
+  stroke: var(--red);
+  stroke-dasharray: 6 4;
+}
+.plot path.right {
+  stroke: var(--blue);
+}
+.plot text.wrong {
+  fill: var(--red);
+}
+.plot text.right {
+  fill: var(--blue);
+}
+.meter {
+  max-width: 440px;
+}
+.meter path {
+  fill: none;
+  stroke: var(--ink);
+}
+.meter .mid {
+  stroke: var(--teal);
+  stroke-width: 4;
+}
+.meter .needle {
+  stroke: var(--red);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.meter .hub {
+  fill: var(--ink);
+}
+.mug.hackers .shape {
+  fill: #2d3f35;
+}
+.mug.summer .shape {
+  fill: #c98a1b;
+}
+.mug.batch .shape {
+  fill: #7b5a3c;
+}
+.mug.moon .shape {
+  fill: #6f7a92;
+}
+.mug.grid .shape {
+  fill: #8c3d2c;
+}
+
 @media (max-width: 760px) {
   #app {
     padding: 38px 8px 40px;
@@ -944,8 +1351,33 @@ blockquote footer {
   .accuse {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .accuse.where {
+  .accuse.where,
+  .case-files,
+  .answers {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .case-folder:nth-child(n) {
+    transform: none;
+  }
+  .clock-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pair {
+    gap: 10px;
+  }
+  .map .city text {
+    font-size: 16px;
+  }
+  .plot text,
+  .meter text {
+    font-size: 15px;
+  }
+  .scene.grid-film {
+    height: 290px;
+  }
+  .rank button {
+    margin-left: 0;
   }
   .suspect {
     padding: 16px 12px;
@@ -990,70 +1422,34 @@ blockquote footer {
   padding: 0;
 }
 .frame {
-  position: relative;
+  display: grid;
+  align-content: start;
   width: 1200px;
   height: 630px;
+  padding: 44px 48px 0;
   overflow: hidden;
   color: var(--paper);
 }
-.frame-text {
-  position: absolute;
-  top: 92px;
-  left: 56px;
-  width: 500px;
-}
 .frame h1 {
-  font-size: 118px;
+  font-size: 92px;
   letter-spacing: -0.02em;
-  line-height: 0.9;
+  line-height: 0.95;
 }
-.frame-text p {
-  margin: 28px 0 26px;
+.frame > p {
+  max-width: none;
+  margin: 10px 0 6px;
   font-size: 30px;
-  line-height: 1.3;
 }
-.frame .wave {
-  width: 500px;
-  height: 104px;
+.frame .case-files {
+  gap: 26px;
 }
-.frame-map {
-  position: absolute;
-  top: 52px;
-  right: 44px;
-  width: 560px;
-  border: 10px solid #fbfbf7;
-  box-shadow: 0 16px 40px #0009;
-  transform: rotate(2deg);
+.frame .case-name {
+  font-size: 32px;
 }
-.frame-map .ring {
-  stroke-width: 3;
+.frame .case-pitch {
+  font-size: 19px;
+  line-height: 1.32;
 }
-.frame-map .question {
-  fill: var(--red);
-  font: 700 66px 'Zilla Slab', serif;
-}
-.frame-card {
-  position: absolute;
-  bottom: 34px;
-  left: 560px;
-  display: grid;
-  gap: 4px;
-  width: 190px;
-  padding: 12px 12px 14px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 22px;
-  box-shadow: 0 10px 26px #0008;
-  transform: rotate(-5deg);
-}
-.frame-card .stamp {
-  position: absolute;
-  top: 82px;
-  left: -22px;
-  width: 240px;
-  padding: 4px 0;
-  background: #ffffffe8;
-  font-size: 23px;
-  text-align: center;
-  animation: none;
+.frame .case-foot {
+  display: none;
 }

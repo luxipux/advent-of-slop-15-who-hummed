@@ -1,22 +1,12 @@
 // Chapter 3: six suspects, six alibis, two stamps.
-import { tick } from './audio';
 import type { Case, Chapter } from './case';
 import { drawFading, spectrumPicture } from './charts';
 import { DAYS } from './data';
 import { distanceKm, FJORD } from './geo';
-import { continueButton, finding, heading, hint, stamp } from './parts';
-import { type SuspectId, TRUTH, type Verdict } from './score';
-import { a, h, s, sharpCanvas } from './ui';
-
-type Suspect = {
-  id: SuspectId;
-  name: string;
-  alibi: string;
-  look: string;
-  /** Fills the exhibit and returns what to do when it is put away. */
-  exhibit: (file: Case) => { el: HTMLElement; stop?: () => void };
-  why: string;
-};
+import { lineUp, mug, type Suspect } from '../line-up';
+import { quote } from '../parts';
+import { type SuspectId, TRUTH } from './score';
+import { a, h, sharpCanvas } from '../ui';
 
 export const PAPER = 'https://doi.org/10.1126/science.adm9247';
 export const EVENT = 'https://earthquake.usgs.gov/earthquakes/eventpage/us7000kx2u';
@@ -30,15 +20,8 @@ const SHAPES: Record<SuspectId, string> = {
   water: 'M8 58C20 40 30 40 40 56 50 70 60 70 70 54 78 42 86 44 92 52V90H8Z',
   landslide: 'M8 90V30L26 22 46 50 60 58 92 84V90ZM50 34 62 30 66 42 54 46ZM68 48 78 46 80 56 70 58Z',
 };
-export const mugshot = (id: SuspectId): SVGSVGElement =>
-  s(
-    'svg',
-    { viewBox: '0 0 100 100', class: `mug ${id}`, 'aria-hidden': 'true' },
-    s('path', { d: 'M0 20H100M0 40H100M0 60H100M0 80H100', class: 'heights' }),
-    s('path', { d: SHAPES[id], class: 'shape', 'fill-rule': 'evenodd' }),
-  );
+export const mugshot = (id: SuspectId): SVGSVGElement => mug(id, SHAPES[id]);
 
-const quote = (text: string, source: HTMLElement): HTMLElement => h('blockquote', {}, h('p', {}, text), h('footer', {}, source));
 const catalogue = (file: Case, ids: (type: string, time: string) => boolean): HTMLElement =>
   h(
     'table',
@@ -52,9 +35,10 @@ const catalogue = (file: Case, ids: (type: string, time: string) => boolean): HT
   );
 const km = (n: number): string => Math.round(n).toLocaleString('en-US');
 
-export const SUSPECTS: Suspect[] = [
+const SUSPECTS: Suspect<Case, SuspectId>[] = [
   {
     id: 'quake',
+    face: () => mugshot('quake'),
     name: 'The earthquake',
     alibi: 'I shout across every note at once, and within hours I am done. I was nowhere near Greenland that day.',
     look: 'Compare the flash of a real magnitude 6.3 (18 September, near Japan) with the steady line.',
@@ -94,6 +78,7 @@ export const SUSPECTS: Suspect[] = [
   },
   {
     id: 'volcano',
+    face: () => mugshot('volcano'),
     name: 'The volcano',
     alibi: 'Fine, we volcanoes do hum sometimes. But not this long, not in this way, and I do not live on that coast.',
     look: 'The expert statement, and the distance to the neighbours.',
@@ -116,6 +101,7 @@ export const SUSPECTS: Suspect[] = [
   },
   {
     id: 'bomb',
+    face: () => mugshot('bomb'),
     name: 'The explosion',
     alibi: 'I am one bang, not a nine-day song. Check the list: I was in Alaska, and I was tiny.',
     look: 'Everything on the list of 16 September that is called an explosion or a blast.',
@@ -131,6 +117,7 @@ export const SUSPECTS: Suspect[] = [
   },
   {
     id: 'machine',
+    face: () => mugshot('machine'),
     name: 'The machine',
     alibi: 'When I run, I run at full strength until somebody switches me off. Look at the volume.',
     look: 'Loudness of the note at all six stations. Every line on the grid is ten times louder than the one below.',
@@ -146,6 +133,7 @@ export const SUSPECTS: Suspect[] = [
   },
   {
     id: 'water',
+    face: () => mugshot('water'),
     name: 'The water',
     alibi: 'I splashed once, I admit it. Then I lay flat again, like any decent fjord.',
     look: 'What happens when researchers shake this very fjord inside a computer.',
@@ -170,6 +158,7 @@ export const SUSPECTS: Suspect[] = [
   },
   {
     id: 'landslide',
+    face: () => mugshot('landslide'),
     name: 'The landslide',
     alibi: 'Nothing moved in the mountains that day. I slept.',
     look: 'The USGS list around the time you set on the clock, without the quakes below magnitude 4.5. Read the third column.',
@@ -185,103 +174,13 @@ export const SUSPECTS: Suspect[] = [
   },
 ];
 
-export const suspects: Chapter = (sheet, file, next) => {
-  const stamps = file.findings.stamps;
-  let stop: (() => void) | undefined;
-  let open: Suspect = SUSPECTS[0]!;
-
-  const tabs = new Map(
-    SUSPECTS.map((who) => {
-      const tab = h(
-        'button',
-        { type: 'button', class: 'mug-tab', onclick: () => show(who) },
-        mugshot(who.id),
-        h('span', {}, who.name),
-      );
-      return [who.id, tab] as const;
-    }),
-  );
-  const card = h('article', { class: 'suspect' });
-  const foot = h('div');
-  const isLast = (): boolean => SUSPECTS.every(({ id }) => stamps[id]);
-
-  const decide = (who: Suspect, said: Verdict): void => {
-    stamps[who.id] = said;
-    const right = said === TRUTH[who.id];
-    const tab = tabs.get(who.id)!;
-    tab.classList.add('done', TRUTH[who.id]);
-    tab.append(h('i', {}, TRUTH[who.id]));
-    card.querySelector('.stamps')?.replaceWith(
-      h(
-        'section',
-        { class: `verdict ${right ? 'good' : 'poor'}`, 'aria-live': 'polite' },
-        stamp(TRUTH[who.id]),
-        h('p', {}, h('b', {}, right ? 'Right. ' : `You stamped it “${said}”. `), who.why),
-        isLast()
-          ? null
-          : h(
-              'button',
-              {
-                class: 'main',
-                type: 'button',
-                onclick: () => {
-                  show(SUSPECTS.find(({ id }) => !stamps[id])!);
-                  card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                },
-              },
-              'Next suspect',
-            ),
-      ),
-    );
-    if (isLast()) {
-      const good = SUSPECTS.filter(({ id }) => stamps[id] === TRUTH[id]).length;
-      help.remove();
-      foot.append(
-        finding(
-          good >= 4,
-          `${good} of 6 stamps were right`,
-          h('p', {}, 'Four suspects can go home. Two lied. One satellite passed over the fjord before and after that Saturday, so let us look at the photographs.'),
-          continueButton('Look at the photographs', next),
-        ),
-      );
-    }
-  };
-
-  const show = (who: Suspect): void => {
-    stop?.();
-    open = who;
-    for (const [id, tab] of tabs) {
-      if (id === who.id) tab.setAttribute('aria-current', 'true');
-      else tab.removeAttribute('aria-current');
-    }
-    const { el, stop: leave } = who.exhibit(file);
-    stop = leave;
-    const said = stamps[who.id];
-    card.replaceChildren(
-      h('h3', {}, who.name),
-      h('p', { class: 'alibi' }, `“${who.alibi}”`),
-      h('div', { class: 'exhibit' }, h('p', { class: 'look' }, who.look), el),
-      said
-        ? h('section', { class: 'verdict' }, stamp(TRUTH[who.id], false), h('p', {}, who.why))
-        : h(
-            'div',
-            { class: 'stamps' },
-            h('p', {}, 'Does the story hold up?'),
-            h('button', { type: 'button', class: 'stamp-button confirmed', onclick: () => decide(who, 'confirmed') }, 'Alibi confirmed'),
-            h('button', { type: 'button', class: 'stamp-button disproved', onclick: () => decide(who, 'disproved') }, 'Alibi disproved'),
-          ),
-    );
-    if (said) tick();
-  };
-
-  const help = hint(file, 'Four of the six are telling the truth. Ask of each one: was it there at 12:35, and could it go on for nine days?');
-  sheet.append(
-    heading('Question the suspects', 'Each of them has a story. Check it against the exhibit, then use a stamp. Confirmed means they are off the hook.'),
-    h('nav', { class: 'line-up', 'aria-label': 'Suspects' }, ...tabs.values()),
-    card,
-    foot,
-    help,
-  );
-  show(open);
-  return () => stop?.();
-};
+export const suspects: Chapter = lineUp({
+  suspects: SUSPECTS,
+  truth: TRUTH,
+  stamps: (file) => file.findings.stamps,
+  title: 'Question the suspects',
+  task: 'Each of them has a story. Check it against the exhibit, then use a stamp. Confirmed means they are off the hook.',
+  hint: 'Four of the six are telling the truth. Ask of each one: was it there at 12:35, and could it go on for nine days?',
+  closing: 'Four suspects can go home. Two lied. One satellite passed over the fjord before and after that Saturday, so let us look at the photographs.',
+  button: 'Look at the photographs',
+});

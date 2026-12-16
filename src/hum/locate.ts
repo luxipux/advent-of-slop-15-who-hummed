@@ -1,10 +1,10 @@
 // Chapter 2: travel-time circles on a paper map.
-import { tick } from './audio';
+import { tick } from '../audio';
 import type { Case, Chapter } from './case';
 import { distanceKm, FJORD, type LatLon, missKm, project, type Station, unproject } from './geo';
 import { circlePath, MAP_BOX, paperMap, pinShape } from './map';
-import { continueButton, finding, heading, hint } from './parts';
-import { h, s } from './ui';
+import { continueButton, finding, heading, hint } from '../parts';
+import { h, s } from '../ui';
 
 const utc = (start: number): string => new Date(Date.UTC(2023, 8, 16, 12, 35, 0) + start * 1000).toISOString().slice(11, 19);
 

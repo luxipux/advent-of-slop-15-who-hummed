@@ -1,8 +1,8 @@
 // Chapter 4: the same fjord before and after, with a slider. Taps mark what changed.
-import { tick } from './audio';
+import { tick } from '../audio';
 import type { Chapter } from './case';
-import { continueButton, finding, heading, hint } from './parts';
-import { h, s } from './ui';
+import { continueButton, finding, heading, hint } from '../parts';
+import { h, s } from '../ui';
 
 type Point = [number, number];
 // Image coordinates, 1350 x 900.

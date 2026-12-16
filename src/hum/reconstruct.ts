@@ -1,10 +1,11 @@
 // The reconstruction: a section across the fjord, drawn to scale from the numbers in the paper.
-import { playHum, rumble, splash, stopHum } from './audio';
+import { rumble, splash } from '../audio';
+import { playHum, stopHum } from './recording';
 import type { Chapter } from './case';
 import { FIRST_DAY, SECONDS_PER_DAY, START_OF_HUM } from './data';
-import { continueButton, heading } from './parts';
+import { continueButton, heading } from '../parts';
 import { PAPER } from './suspects';
-import { a, calm, h, sharpCanvas } from './ui';
+import { a, calm, h, sharpCanvas } from '../ui';
 
 type Points = [number, number][];
 
