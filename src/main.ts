@@ -8,6 +8,7 @@ import { isMuted, rustle, setMuted, wake } from './audio';
 import { evidenceDialog } from './evidence';
 import { home } from './home';
 import { hum } from './hum/story';
+import { island } from './island/story';
 import { minutes } from './minutes/story';
 import { preview } from './preview';
 import { result } from './result';
@@ -19,7 +20,7 @@ const app = document.querySelector<HTMLElement>('#app');
 if (app === null) throw new Error('Missing #app in index.html');
 
 // Every case has its own evidence and findings, so the list cannot name one type for all.
-const STORIES: Story<any, any>[] = [hum, minutes];
+const STORIES: Story<any, any>[] = [hum, minutes, island];
 const TITLE = document.title;
 
 /** What to do before the next screen: stop films, sounds and timers of the one on the desk. */

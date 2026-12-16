@@ -1293,6 +1293,177 @@ blockquote footer {
   fill: #8c3d2c;
 }
 
+/* Case 3 */
+.scan {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.paper {
+  background: #cfdedd;
+}
+.paper > * {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.map.coral .reefs {
+  fill: none;
+  stroke: #6f9c97;
+  stroke-width: 1.2;
+}
+.map.coral text {
+  font-size: 20px;
+}
+.spot {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+.island {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.island.dots {
+  fill: #f3f4ee80;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.5 4.5;
+}
+.island.sand {
+  fill: #f2c84f;
+  stroke-width: 0.4;
+}
+.island.black {
+  fill: #0b1011;
+}
+.map .island-name {
+  fill: var(--ink);
+  text-anchor: start;
+  paint-order: stroke;
+  stroke: #cfdeddd0;
+  stroke-width: 4px;
+}
+.years > div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-2);
+  font: 400 1rem/1.2 var(--record);
+}
+.years .now {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sheet-note {
+  display: grid;
+  gap: 6px;
+  min-height: 5.6em;
+  align-content: start;
+}
+.stack {
+  display: grid;
+  gap: 16px;
+}
+.stack:empty {
+  display: none;
+}
+.depth {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.toggle button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.papers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr));
+  gap: 8px;
+}
+.papers button {
+  display: grid;
+  align-content: start;
+  padding: 8px 10px 10px;
+  border-color: #1b242640;
+  background: #fff;
+  font-size: 1rem;
+  text-align: left;
+}
+.papers button:hover:not(:disabled) {
+  background: #fbfbe9;
+}
+.papers small {
+  color: var(--ink-2);
+  font: 400 0.9375rem/1.3 var(--record);
+}
+.papers [aria-current] {
+  border-color: var(--ink);
+  box-shadow: inset 0 4px var(--folder-dark);
+}
+.papers .first {
+  border-color: var(--red);
+  box-shadow: inset 0 4px var(--red);
+}
+.paper-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px 18px;
+  border: 1.5px solid #1b242640;
+  background: #fff;
+}
+.when {
+  color: var(--ink-2);
+  font-family: var(--record);
+}
+.certificate {
+  display: grid;
+  gap: 10px;
+  max-width: 620px;
+  padding: 16px 18px 18px;
+  border: 5px double var(--ink);
+  background: var(--paper);
+}
+.certificate dl {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: 4px 12px;
+}
+.certificate dt {
+  color: var(--ink-2);
+}
+.certificate dd {
+  margin: 0;
+  font-family: var(--record);
+}
+.emblem.isle {
+  background: #cfdedd;
+}
+.emblem text {
+  fill: var(--ink);
+  font: 600 20px 'Zilla Slab', Georgia, serif;
+}
+.emblem .strike {
+  stroke: var(--red);
+  stroke-width: 4;
+}
+.mug.erosion .shape {
+  fill: #2f7f86;
+}
+.mug.trap .shape {
+  fill: #7a5c22;
+}
+.mug.typo .shape {
+  fill: #4b5a7a;
+}
+.mug.copies .shape {
+  fill: #5b4a78;
+}
+
 @media (max-width: 760px) {
   #app {
     padding: 38px 8px 40px;
@@ -1313,10 +1484,11 @@ blockquote footer {
     min-width: 0;
     font-size: 1rem;
   }
-  #app:not(.closed) .logo {
+  .desk .logo {
     display: none;
   }
-  #app:not(.closed) .timer {
+  .closed .back,
+  .desk .timer {
     margin-right: auto;
   }
   .tabs {
@@ -1373,8 +1545,25 @@ blockquote footer {
   .meter text {
     font-size: 15px;
   }
-  .scene.grid-film {
+  .scene.grid-film,
+  .scene.island-film {
     height: 290px;
+  }
+  .map.coral text {
+    font-size: 27px;
+  }
+  .sheet-note {
+    min-height: 9em;
+  }
+  .film figcaption {
+    min-height: 6.6em;
+  }
+  .certificate dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .certificate dd {
+    margin-bottom: 8px;
   }
   .rank button {
     margin-left: 0;
